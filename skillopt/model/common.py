@@ -6,7 +6,6 @@ import threading
 from dataclasses import dataclass, field
 from typing import Any
 
-
 _RESPONSES_API_MODELS = {
     "gpt-5.3-codex",
     "gpt-5.1-codex",
@@ -25,6 +24,11 @@ _BACKEND_DEFAULT_MODELS = {
     "claude_chat": "claude-sonnet-4-6",
     "claude_code_exec": "claude-sonnet-4-6",
     "cursor_exec": "composer-2.5",
+    # copilot_chat / copilot_exec are deliberately absent: the CLI picks its own
+    # model (configured via copilot_chat_optimizer_model / _target_model), and
+    # this table also feeds the shared Azure deployment fallback. Mapping them
+    # to "" left `--backend copilot_exec` with an EMPTY optimizer deployment,
+    # even though that role is still a real openai_chat model.
     "qwen_chat": "Qwen/Qwen3.5-4B",
     "minimax_chat": "MiniMax-M2.7",
     "openai_compatible": "gpt-4o-mini",
@@ -44,6 +48,11 @@ _BACKEND_ALIASES = {
     "cursor": "cursor_exec",
     "cursor_agent": "cursor_exec",
     "cursor_exec": "cursor_exec",
+    "copilot": "copilot_chat",
+    "copilot_cli": "copilot_chat",
+    "github_copilot": "copilot_chat",
+    "copilot_chat": "copilot_chat",
+    "copilot_exec": "copilot_exec",
     "anthropic": "claude_chat",
     "qwen": "qwen_chat",
     "qwen_chat": "qwen_chat",
